@@ -30,19 +30,19 @@ This approach allows the system to produce **more relevant and expert-like respo
 
 ---
 
-# Intent Routing Flow
+## Intent Routing Flow
 
 ```mermaid
 graph TD
-    A[User Message] --> B{classify_intent()}
-    B --> C[Intent JSON: intent, confidence]
-    C --> D{route_and_respond()}
-    D -- If unclear --> E[Clarification Question]
-    D -- If clear --> F[Select Specialized Persona Prompt]
-    F --> G[Final LLM Response]
-    G --> H[Log routing decision to JSONL]
-    E --> I[Return Response]
-    G --> I
+A[User Message] --> B{Classify Intent}
+B --> C[Intent JSON: intent, confidence]
+C --> D{Route Request}
+D -- Unclear --> E[Clarification Question]
+D -- Clear --> F[Select Specialized Persona Prompt]
+F --> G[Final LLM Response]
+G --> H[Log routing decision to JSONL]
+E --> I[Return Response]
+G --> I
 ```
 
 ---
